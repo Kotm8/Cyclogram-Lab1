@@ -624,8 +624,8 @@ export default function App() {
         </div>
         {(!useTable && cacheChance1Ticks !== 0) ?  
         <div className="ml-4">
-            <span>Количество тактов при {cacheChance1}%: <strong>{cacheChance1Ticks}</strong><br/></span>
-            <span>Количество тактов при {cacheChance2}%: <strong>{cacheChance2Ticks}</strong><br/></span>
+            <span>Количество тактов при {cacheChance1}%: <strong>{cacheChance1Ticks}</strong> Времени затраченное (ms): {(cacheChance1Ticks / (cpuMHz * 1000)).toFixed(5)} <br/></span>
+            <span>Количество тактов при {cacheChance2}%: <strong>{cacheChance2Ticks}</strong> Времени затраченное (ms): {(cacheChance2Ticks / (cpuMHz * 1000)).toFixed(5)}<br/></span>
             
             <span>Отношение тактов кэш попадания {cacheChance1}% к {cacheChance2}% =  <strong>{(cacheChance1Ticks / cacheChance2Ticks).toFixed(2)}</strong></span>
           </div>

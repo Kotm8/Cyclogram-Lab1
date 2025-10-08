@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import sys
 sys.setrecursionlimit(1000000)
 app = FastAPI()
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"], 
@@ -15,8 +16,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
 
 class Task:
     def __init__(self, id, length, cacheBool, busBool):
@@ -130,6 +129,7 @@ BaseQueue = [
 ]
 
 mainQueue = copy.deepcopy(BaseQueue)
+
 def NewTask():
     global mainQueue
     global sentToCacheTick
@@ -153,7 +153,7 @@ def NewTask():
                 continue
             
         next_task.status = "decoding"
-        next_task.decoded_at = clock              
+        next_task.decoded_at = clock
         buses[i].append(next_task)
     
 def NewTaskOnlyForBus(busIndex):
@@ -284,13 +284,6 @@ def work_remaining():
         return True
     return False
 
-#while work_remaining():
-#    print(f"Tick {clock}")
-#    tick()
-#    clock += 1
-#    if (wasBusFreed):
-#        isBusUsed = False
-#    wasBusFreed = False
 def snapshot(clock: int) -> Tick:
     global sentToCacheTick 
     buses_views: List[TaskView] = []
@@ -370,7 +363,6 @@ def generateTasks(randomTable, taskAmount, CacheChance1, CacheChance2):
                     tasks1.append(Task(i, randomTable[0].possibilities[1].length, True, False))
                 else: 
                     tasks1.append(Task(i, randomTable[0].possibilities[1].length, False, False))
-                    
                 if(random3 < CacheChance2):
                     tasks2.append(Task(i, randomTable[0].possibilities[1].length, True, False))
                 else: 
@@ -396,7 +388,7 @@ def generateTasks(randomTable, taskAmount, CacheChance1, CacheChance2):
                     tasks2.append(Task(i, randomTable[1].possibilities[0].length, True, False))
                 else: 
                     tasks2.append(Task(i, randomTable[1].possibilities[0].length, False, False))
-            elif ((random2 < (randomTable[1].possibilities[0].chance + randomTable[1].possibilities[1].chance))):
+            elif (random2 < (randomTable[1].possibilities[0].chance + randomTable[1].possibilities[1].chance)):
                 if(random3 < CacheChance1):
                     tasks1.append(Task(i, randomTable[1].possibilities[1].length, True, False))
                 else: 
@@ -472,7 +464,6 @@ def run_parameters(params: RunParameters):
     SB_MHz = params.SB_MHz
     mult = math.ceil(CPU_MHz/SB_MHz)
     ramTiming = params.RamTiming
-    print(mult, CPU_MHz/SB_MHz)
     
     tasks = [Task(t.id, t.taskLength, t.isCache, t.useBus) for t in params.Tasks]
 
